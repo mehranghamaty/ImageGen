@@ -1,0 +1,31 @@
+
+TEXT-TO-ANIMATION MODEL SUMMARY
+==================================================
+
+Generated on: NVIDIA GeForce RTX 2080 Ti
+PyTorch Version: 2.7.1+cu118
+CUDA Available: True
+
+PIPELINE COMPONENTS:
+1. Text Encoder: CLIP from runwayml/stable-diffusion-v1-5
+2. Video UNet: Custom 3D UNet with temporal attention
+3. VAE Decoder: AutoencoderKL from runwayml/stable-diffusion-v1-5
+4. Scheduler: DDIM Scheduler
+
+GENERATION FLOW:
+Text → CLIP Embeddings → UNet Denoising → VAE Decode → Video Frames
+
+MEMORY USAGE:
+- Text Encoder: ~123M parameters
+- Video UNet: ~874M parameters  
+- VAE Decoder: ~83M parameters
+
+TOTAL MODEL SIZE: ~1081M parameters
+
+FILES GENERATED:
+- complete_model.txt: Full model architecture
+- text_encoder.txt: CLIP text encoder details
+- video_unet.txt: 3D UNet architecture
+- vae_decoder.txt: VAE decoder structure  
+- scheduler.txt: DDIM scheduler configuration
+- model_summary.txt: This overview file

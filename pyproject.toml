@@ -1,0 +1,78 @@
+[tool.poetry]
+name = "text-to-animation"
+version = "0.1.0"
+description = "Deep learning model for generating black and white animations from text"
+authors = ["AI Assistant <ai@example.com>"]
+readme = "README.md"
+packages = [{include = "models"}, {include = "training"}, {include = "utils"}]
+
+[tool.poetry.dependencies]
+python = ">=3.8,<3.14"
+# Core ML dependencies
+transformers = "^4.30.0"
+diffusers = "^0.20.0"
+accelerate = "^0.20.0"
+datasets = "^2.14.0"
+# Image/Video processing
+pillow = "^10.0.0"
+opencv-python = "^4.8.0"
+imageio = "^2.30.0"
+imageio-ffmpeg = "^0.4.8"
+# Scientific computing
+numpy = "^1.24.0"
+matplotlib = "^3.7.0"
+einops = "^0.6.0"
+# Utilities
+tqdm = "^4.65.0"
+# Optional: Weights & Biases for logging
+wandb = {version = "^0.15.0", optional = true}
+
+[tool.poetry.group.dev.dependencies]
+jupyter = "^1.0.0"
+pytest = "^7.0.0"
+black = "^23.0.0"
+mypy = "^1.0.0"
+ipykernel = "^6.0.0"
+
+[tool.poetry.extras]
+logging = ["wandb"]
+
+[tool.poetry.scripts]
+text-to-animation = "examples.generate_animation:main"
+train-animation = "examples.train_model:main"
+test-animation = "test_model:run_all_tests"
+
+[build-system]
+requires = ["poetry-core"]
+build-backend = "poetry.core.masonry.api"
+
+[tool.black]
+line-length = 88
+target-version = ['py38']
+include = '\.pyi?$'
+extend-exclude = '''
+/(
+  # directories
+  \.eggs
+  | \.git
+  | \.hg
+  | \.mypy_cache
+  | \.tox
+  | \.venv
+  | build
+  | dist
+)/
+'''
+
+[tool.mypy]
+python_version = "3.8"
+warn_return_any = true
+warn_unused_configs = true
+disallow_untyped_defs = true
+ignore_missing_imports = true
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]
+python_classes = ["Test*"]
+python_functions = ["test_*"]

@@ -1,0 +1,26 @@
+
+================================================================================
+MODEL: DDIM Scheduler
+================================================================================
+Type: <class 'diffusers.schedulers.scheduling_ddim.DDIMScheduler'>
+Configuration: FrozenDict({'num_train_timesteps': 1000, 'beta_start': 0.00085, 'beta_end': 0.012, 'beta_schedule': 'scaled_linear', 'trained_betas': None, 'clip_sample': False, 'set_alpha_to_one': False, 'steps_offset': 1, 'prediction_type': 'epsilon', 'thresholding': False, 'dynamic_thresholding_ratio': 0.995, 'clip_sample_range': 1.0, 'sample_max_value': 1.0, 'timestep_spacing': 'leading', 'rescale_betas_zero_snr': False, '_use_default_values': ['clip_sample_range', 'sample_max_value', 'timestep_spacing', 'dynamic_thresholding_ratio', 'thresholding', 'prediction_type', 'rescale_betas_zero_snr'], '_class_name': 'DDIMScheduler', '_diffusers_version': '0.6.0', 'skip_prk_steps': True})
+
+Scheduler State:
+- num_train_timesteps: 1000
+- beta_start: 0.00085
+- beta_end: 0.012
+- beta_schedule: scaled_linear
+- trained_betas: None
+- clip_sample: False
+- set_alpha_to_one: False
+- skip_prk_steps: True
+- steps_offset: 1
+- prediction_type: epsilon
+- thresholding: False
+- dynamic_thresholding_ratio: 0.995
+- sample_max_value: 1.0
+- timestep_spacing: leading
+- rescale_betas_zero_snr: False
+
+Methods:
+['add_noise', 'alphas', 'alphas_cumprod', 'betas', 'compatibles', 'config', 'config_name', 'extract_init_dict', 'final_alpha_cumprod', 'from_config', 'from_pretrained', 'get_config_dict', 'get_velocity', 'has_compatibles', 'ignore_for_config', 'init_noise_sigma', 'load_config', 'num_inference_steps', 'order', 'push_to_hub', 'register_to_config', 'save_config', 'save_pretrained', 'scale_model_input', 'set_timesteps', 'step', 'timesteps', 'to_json_file', 'to_json_string']
